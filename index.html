@@ -1,11 +1,229 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-year="2026">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2025 Music Awards</title>
+  <title>Music Awards | Adam Stanco</title>
+  <meta name="description" content="Adam Stanco's favorite albums and songs of each year, with every pick linked on Spotify.">
+  <meta name="author" content="Adam Stanco">
+  <meta name="theme-color" content="#07080A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Music Awards">
+  <meta property="og:title" content="Music Awards | Adam Stanco">
+  <meta property="og:description" content="Adam Stanco's favorite albums and songs of each year, with every pick linked on Spotify.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='15'%20fill='%23141314'%20stroke='%23EFE9DC'%20stroke-width='1.5'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='10'%20fill='none'%20stroke='%23EFE9DC'%20stroke-opacity='.35'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='6'%20fill='%23A3211F'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='1.6'%20fill='%23EFE9DC'/%3E%3C/svg%3E">
+  <script>
+    // Runs before first paint, so a direct link to #2025 never flashes the 2026 theme.
+    const YEARS = ['2026', '2025']; // newest first; the first one is the default
+    const yearInUrl = () => YEARS.find((year) => location.hash === `#${year}`);
+    document.documentElement.dataset.year = yearInUrl() ?? YEARS[0];
+  </script>
   <style>
+    /*
+      Site shell, shared by every year.
+      <html data-year> selects both the visible panel and the theme.
+      To add a year: add its tab, its .year panel, a theme block like the
+      ones below, and put it first in YEARS above.
+    */
+    html {
+      color-scheme: dark;
+      --gutter: clamp(20px, 4vw, 56px);
+    }
+
+    /* Switching years: the old page cuts to black and the new one fades up */
+    .year {
+      display: none;
+      animation: fade-in 0.45s ease-out;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+    }
+
+    body,
+    .masthead {
+      transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease;
+    }
+
+    [data-year="2026"] .year-2026,
+    [data-year="2025"] .year-2025 {
+      display: block;
+    }
+
+    [data-year="2026"] {
+      --bar-bg: #07080A;
+      --bar-line: rgba(182, 151, 90, 0.28);
+      --bar-text: #EFE9DC;
+      --bar-muted: #9C958A;
+      --bar-byline: #9C958A;
+      --bar-accent: #C5332A;
+      --bar-font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    [data-year="2025"] {
+      --bar-bg: #141314;
+      --bar-line: #2E2B2E;
+      --bar-text: #E6E2E3;
+      --bar-muted: #B7B1B4;
+      --bar-byline: #B46A7A;
+      --bar-accent: #8F2E3E;
+      --bar-font: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    }
+
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      height: 72px;
+      padding: 0 var(--gutter);
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--bar-line);
+      color: var(--bar-text);
+      font-family: var(--bar-font);
+      line-height: 1.2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 6px 16px;
+      align-self: center;
+      white-space: nowrap;
+    }
+
+    .year-tabs {
+      display: flex;
+      margin-right: -20px;
+    }
+
+    .year-tabs a {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 0 20px;
+      color: var(--bar-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .year-tabs a:hover,
+    .year-tabs a[aria-selected="true"] {
+      color: var(--bar-text);
+    }
+
+    .year-tabs a::after {
+      content: '';
+      position: absolute;
+      inset: auto 20px -1px;
+      height: 3px;
+      background: var(--bar-accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .year-tabs a[aria-selected="true"]::after {
+      transform: none;
+    }
+
+    .year-tabs a:focus-visible {
+      outline: 2px solid var(--bar-text);
+      outline-offset: -8px;
+    }
+
+    [data-year="2026"] .brand strong {
+      font-size: 0.95rem;
+      font-weight: 900;
+      font-stretch: 125%;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    [data-year="2026"] .brand span {
+      font-size: 0.85rem;
+      color: var(--bar-byline);
+    }
+
+    [data-year="2026"] .year-tabs a {
+      font-size: 1.4rem;
+      font-weight: 800;
+      font-stretch: 115%;
+      letter-spacing: -0.02em;
+    }
+
+    [data-year="2025"] .brand strong {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    [data-year="2025"] .brand span {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--bar-byline);
+    }
+
+    [data-year="2025"] .year-tabs a {
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 700px) {
+      .masthead {
+        height: 64px;
+      }
+
+      .brand {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .year-tabs {
+        margin-right: -12px;
+      }
+
+      .year-tabs a {
+        padding: 0 12px;
+      }
+
+      .year-tabs a::after {
+        inset-inline: 12px;
+      }
+
+      [data-year="2026"] .brand span,
+      [data-year="2025"] .brand span {
+        font-size: 0.75rem;
+      }
+
+      [data-year="2025"] .brand strong {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      [data-year="2026"] .brand strong {
+        font-size: 0.8rem;
+      }
+
+      [data-year="2026"] .year-tabs a {
+        font-size: 1.2rem;
+      }
+
+      [data-year="2025"] .brand span {
+        letter-spacing: 2px;
+      }
+
+      [data-year="2025"] .year-tabs a {
+        font-size: 1.45rem;
+      }
+    }
+
     /* 
+      2025 theme
       Design System: Autumnal, Restrained
       Accent philosophy: One dominant red family; no competing hues
       Contrast strategy: Value contrast over saturation
@@ -48,7 +266,7 @@
       box-sizing: border-box;
     }
 
-    body {
+    [data-year="2025"] body {
       font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       background: var(--bg-obsidian);
       color: var(--text-primary);
@@ -67,13 +285,13 @@
     }
 
     /* Hero Section */
-    header {
+    .year-2025 header {
       text-align: center;
       padding: 80px 0 60px;
       position: relative;
     }
 
-    header::after {
+    .year-2025 header::after {
       content: '';
       position: absolute;
       bottom: 0;
@@ -85,7 +303,7 @@
       opacity: 0.6;
     }
 
-    h1 {
+    .year-2025 h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(2.5rem, 6vw, 4rem);
       font-weight: 600;
@@ -324,7 +542,7 @@
     }
 
     /* Footer */
-    footer {
+    .year-2025 footer {
       text-align: center;
       padding: 60px 0;
       border-top: 1px solid var(--border-ash);
@@ -332,7 +550,7 @@
       font-size: 0.9rem;
     }
 
-    footer .heart {
+    .year-2025 footer .heart {
       color: var(--accent-crimson);
     }
 
@@ -392,14 +610,780 @@
     .song-item:nth-child(8) { animation-delay: 0.26s; }
     .song-item:nth-child(9) { animation-delay: 0.29s; }
     .song-item:nth-child(10) { animation-delay: 0.32s; }
+
+    /*
+      2026 theme: PRESIDENT
+      An empty podium in a red-lit nave, then a decree and its ten songs.
+      Near-black and bone, one blood red, tarnished brass for engraving only.
+    */
+    :root {
+      --ink: #07080A;
+      --bone: #EFE9DC;
+      --ash: #9C958A;
+      --blood: #8F1B1A;
+      --brass: #B6975A;
+      --hairline: rgba(239, 233, 220, 0.15);
+
+      --blackletter: 'Manufacturing Consent', 'Old English Text MT', Georgia, serif;
+      --grotesque: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    [data-year="2026"] body {
+      background: var(--ink);
+      color: var(--bone);
+      font-family: var(--grotesque);
+      line-height: 1.5;
+    }
+
+    .year-2026 ::selection {
+      background: var(--blood);
+      color: var(--bone);
+    }
+
+    .year-2026 a:focus-visible {
+      outline: 2px solid var(--bone);
+      outline-offset: 3px;
+    }
+
+    .stage,
+    .decree,
+    .roll {
+      width: min(100% - 2 * var(--gutter), 1330px);
+      margin-inline: auto;
+    }
+
+    /*
+      The podium. House lights down, the nave comes up, then the neon strikes.
+      Each layer is drawn once and only its opacity animates: redrawing the
+      artwork on every frame is very slow in Safari.
+    */
+    .scene {
+      position: relative;
+      height: clamp(300px, 60svh, 620px);
+      animation: fade-in 1.8s ease-out;
+    }
+
+    .scene svg,
+    .scene::after {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scene .neon {
+      animation: neon-strike 1.5s linear 0.35s both;
+    }
+
+    /* The foot of the podium sinks into the page */
+    .scene::after {
+      content: '';
+      background: linear-gradient(transparent 66%, var(--ink));
+    }
+
+    .stage {
+      position: relative;
+      container-type: inline-size;
+    }
+
+    /* Sized in cqw, with the side bearing trimmed, so the title fills the column edge to edge */
+    .stage h1 {
+      margin: -0.36em 0 0 -0.047em;
+      font-size: 11.24cqw;
+      font-weight: 900;
+      font-stretch: 112%;
+      line-height: 0.8;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.4vw, 32px);
+      margin-top: clamp(18px, 2.2vw, 30px);
+    }
+
+    .byline strong {
+      font-size: 5cqw;
+      font-weight: 900;
+      font-stretch: 112%;
+      line-height: 0.8;
+      letter-spacing: -0.045em;
+    }
+
+    .byline::before {
+      content: '';
+      order: 1;
+      flex: 1;
+      height: 1px;
+      background: var(--brass);
+      opacity: 0.5;
+    }
+
+    .byline span {
+      order: 2;
+      font-family: var(--blackletter);
+      font-size: 3.8cqw;
+      line-height: 1;
+    }
+
+    /* Text set around the two seals */
+    .engraving {
+      font-family: var(--grotesque);
+      font-size: 12px;
+      font-weight: 700;
+      font-stretch: 118%;
+      letter-spacing: 3.2px;
+      text-anchor: middle;
+    }
+
+    /* Held pairs rather than steps(), which Safari can't run on the graphics card */
+    @keyframes neon-strike {
+      0%, 13% { opacity: 0.12; }
+      14%, 18% { opacity: 1; }
+      19%, 37% { opacity: 0.2; }
+      38%, 43% { opacity: 0.85; }
+      44%, 61% { opacity: 0.25; }
+      62% { opacity: 1; }
+    }
+
+    /* Album of the Year, on a certificate */
+    .decree {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(28px, 5vw, 72px);
+      margin-top: clamp(80px, 9vw, 130px);
+      padding: clamp(8px, 2.4vw, 36px);
+      border: 40px solid transparent;
+      border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120' fill='none' stroke='%23B6975A'%3E%3Cpath d='M26.6 .6H93.4A26 26 0 0 0 119.4 26.6V93.4A26 26 0 0 0 93.4 119.4H26.6A26 26 0 0 0 .6 93.4V26.6A26 26 0 0 0 26.6 .6Z' stroke-width='1.2' stroke-opacity='.75'/%3E%3Cpath d='M32.8 7.6H87.2A33 33 0 0 0 112.4 32.8V87.2A33 33 0 0 0 87.2 112.4H32.8A33 33 0 0 0 7.6 87.2V32.8A33 33 0 0 0 32.8 7.6Z' stroke-width='.7' stroke-opacity='.5'/%3E%3Cg fill='%23B6975A' fill-opacity='.75' stroke='none'%3E%3Cpath d='M8 3l5 5-5 5-5-5zM112 3l5 5-5 5-5-5zM8 107l5 5-5 5-5-5zM112 107l5 5-5 5-5-5z'/%3E%3C/g%3E%3C/svg%3E") 40 / 40px stretch;
+    }
+
+    .decree h2 {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 clamp(14px, 2.4vw, 30px);
+      background: var(--ink);
+      font-size: clamp(1.05rem, 2vw, 1.6rem);
+      font-weight: 900;
+      font-stretch: 112%;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      word-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .decree img {
+      display: block;
+      align-self: center;
+      width: 100%;
+      height: auto;
+      background: #15120E;
+      box-shadow: 0 0 0 1px rgba(182, 151, 90, 0.55), 0 30px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .decree .rank {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: var(--brass);
+    }
+
+    .decree h3 {
+      margin: 0.22em 0 0.3em -0.03em;
+      font-family: var(--blackletter);
+      font-size: clamp(3rem, 7.6vw, 7rem);
+      font-weight: 400;
+      line-height: 0.9;
+    }
+
+    .decree .artist {
+      font-size: clamp(1.5rem, 2.9vw, 2.5rem);
+      font-weight: 900;
+      font-stretch: 125%;
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .decree .album-takeaway {
+      margin-top: 18px;
+    }
+
+    .decree-text {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: space-between;
+      align-items: end;
+    }
+
+    .decree-text > * {
+      grid-column: 1 / -1;
+    }
+
+    .decree-text .decree-link {
+      grid-column: 1;
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 22px;
+      background: var(--blood);
+      color: var(--bone);
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* The whole certificate opens the album */
+    .decree-link::after {
+      content: '';
+      position: absolute;
+      inset: -40px;
+    }
+
+    .decree:hover .decree-link {
+      background: var(--bone);
+      color: var(--ink);
+    }
+
+    .decree-text .notary {
+      grid-column: 2;
+      width: clamp(112px, 11.6vw, 168px);
+      margin-top: clamp(14px, 2.2vw, 32px);
+      transform: rotate(-11deg);
+    }
+
+    .year-2026 .mark {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .year-2026 .rank {
+      font-weight: 900;
+      font-stretch: 62%;
+      line-height: 0.8;
+      letter-spacing: -0.02em;
+    }
+
+    /* Top 10 Songs */
+    .roll {
+      margin-top: clamp(96px, 12vw, 170px);
+    }
+
+    .roll-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 48px;
+      margin-bottom: clamp(24px, 3vw, 40px);
+    }
+
+    .roll h2 {
+      font-size: clamp(2.7rem, 7.4vw, 6.2rem);
+      font-weight: 900;
+      font-stretch: 112%;
+      line-height: 0.8;
+      letter-spacing: -0.045em;
+      word-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .roll-head p {
+      color: var(--ash);
+      line-height: 1.4;
+    }
+
+    .roll ol {
+      list-style: none;
+    }
+
+    .roll li {
+      display: grid;
+      grid-template-columns: clamp(50px, 9vw, 124px) minmax(0, 1fr);
+      padding: 22px 0 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .roll .rank {
+      grid-row: span 2;
+      font-size: clamp(2.1rem, 5vw, 4.2rem);
+      color: var(--brass);
+    }
+
+    .roll .artist {
+      padding: 0 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-stretch: 118%;
+      line-height: 1.3;
+      color: var(--ash);
+    }
+
+    /* Paired songs split the line in two, each half its own link */
+    .songs {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    .songs a {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 8px 20px 14px;
+      color: var(--bone);
+      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      word-spacing: 0.08em;
+      text-decoration: none;
+      background: linear-gradient(var(--bone) 0 0) 0 100% / 100% 0 no-repeat;
+      transition: background-size 0.22s ease, color 0.22s ease;
+    }
+
+    .songs a + a {
+      border-left: 1px solid var(--hairline);
+    }
+
+    /* Centered on the first line, so a title that wraps still reads level with its pair */
+    .songs .mark {
+      margin-top: calc((1.1em - 22px) / 2);
+    }
+
+    .songs a:hover,
+    .songs a:focus-visible {
+      background-size: 100% 100%;
+      color: var(--ink);
+    }
+
+    .songs small {
+      margin-left: 0.35em;
+      font-size: 0.55em;
+      font-weight: 500;
+      letter-spacing: 0;
+      opacity: 0.7;
+    }
+
+    /* The top line hangs out past the column so its text still lines up with the rest */
+    .roll li:first-child {
+      --overhang: min(var(--gutter), 28px);
+      margin-inline: calc(-1 * var(--overhang));
+      padding: clamp(20px, 2.4vw, 32px) var(--overhang) clamp(8px, 1.2vw, 16px);
+      background: var(--blood);
+      border-bottom: 0;
+    }
+
+    .roll li:first-child .rank {
+      font-size: clamp(2.8rem, 8.2vw, 7rem);
+      color: var(--bone);
+    }
+
+    .roll li:first-child .artist {
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      font-weight: 900;
+      font-stretch: 125%;
+      letter-spacing: -0.03em;
+      color: var(--bone);
+    }
+
+    .roll li:first-child a {
+      font-size: clamp(1.8rem, 4.6vw, 3.9rem);
+      letter-spacing: -0.04em;
+    }
+
+    .year-2026 footer {
+      padding: clamp(96px, 12vw, 170px) 24px 72px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--ash);
+    }
+
+    .year-2026 footer strong {
+      display: block;
+      margin-bottom: 10px;
+      font-family: var(--blackletter);
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--bone);
+    }
+
+    @media (max-width: 760px) {
+      .scene {
+        height: clamp(280px, 46svh, 420px);
+      }
+
+      /* Two lines, each scaled and nudged to the same width */
+      .stage h1 {
+        margin: -0.5em 0 0;
+      }
+
+      .stage h1 span {
+        display: block;
+        margin-left: -0.053em;
+        font-size: 25.98cqw;
+      }
+
+      .stage h1 span + span {
+        margin: 0.12em 0 0 0.017em;
+        font-size: 19.65cqw;
+      }
+
+      .byline {
+        justify-content: space-between;
+      }
+
+      .byline::before {
+        display: none;
+      }
+
+      .byline strong {
+        font-size: 11cqw;
+      }
+
+      .byline span {
+        font-size: 6.6cqw;
+      }
+
+      .decree {
+        grid-template-columns: minmax(0, 1fr);
+        border-width: 28px;
+        border-image-width: 28px;
+      }
+
+      .decree h2 {
+        top: -25px;
+      }
+
+      .decree h3 {
+        font-size: 15vw;
+      }
+
+      .decree-link::after {
+        inset: -28px;
+      }
+
+      /* The seal moves up into the gap beside "Blood Of" */
+      .decree-text .notary {
+        grid-area: 1 / 2;
+        align-self: start;
+        width: clamp(56px, 36vw - 56px, 110px);
+        margin: 0 -8px -80px 0;
+      }
+
+      .decree-text .rank {
+        grid-area: 1 / 1;
+        align-self: start;
+      }
+
+      .decree-text .decree-link {
+        grid-column: 1 / -1;
+        margin-top: 26px;
+      }
+
+      .songs {
+        grid-auto-flow: row;
+      }
+
+      /* The divider starts at the text, not at the edge of the tap area */
+      .songs a + a {
+        border-style: solid;
+        border-width: 1px 0 0;
+        border-image: linear-gradient(90deg, transparent 20px, var(--hairline) 20px) 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      /* These start transparent and rely on their entrance animation */
+      .animate-in,
+      .song-item {
+        opacity: 1;
+      }
+    }
   </style>
-  <!-- Cormorant Garamond for a refined serif look -->
+  <noscript><style>.year { display: block; } .year-tabs { display: none; } .year-2025 { font-family: 'Cormorant Garamond', Georgia, serif; line-height: 1.7; }</style></noscript>
+  <!-- 2025: Cormorant Garamond for a refined serif look. 2026: Archivo for the campaign-poster weight, Manufacturing Consent for the blackletter. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manufacturing+Consent&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="container">
+  <header class="masthead">
+    <p class="brand"><strong>Music Awards</strong> <span>Adam Stanco</span></p>
+    <div class="year-tabs" role="tablist" aria-label="Year">
+      <a href="#2026" id="tab-2026" role="tab" aria-controls="year-2026" aria-selected="true">2026</a>
+      <a href="#2025" id="tab-2025" role="tab" aria-controls="year-2025" aria-selected="false">2025</a>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- ==================== 2026 ==================== -->
+  <div class="year year-2026" id="year-2026" role="tabpanel" aria-labelledby="tab-2026">
+    <header>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="-1400 0 4000 640" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="nave-light" cy=".52" r=".62">
+              <stop offset="0" stop-color="#FFE9DC"/>
+              <stop offset=".28" stop-color="#FF8F78"/>
+              <stop offset=".62" stop-color="#C22A20"/>
+              <stop offset="1" stop-color="#6B0F10"/>
+            </radialGradient>
+            <radialGradient id="nave-halo">
+              <stop offset="0" stop-color="#B4231C" stop-opacity=".64"/>
+              <stop offset=".22" stop-color="#981B18" stop-opacity=".42"/>
+              <stop offset=".48" stop-color="#7A1214" stop-opacity=".2"/>
+              <stop offset=".75" stop-color="#7A1214" stop-opacity=".06"/>
+              <stop offset="1" stop-color="#7A1214" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="floor-light" x2="0" y2="1">
+              <stop offset="0" stop-color="#C22A20" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#C22A20" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="podium-body" x2="0" y2="1">
+              <stop offset="0" stop-color="#17181B"/>
+              <stop offset=".6" stop-color="#0C0D0F"/>
+              <stop offset="1" stop-color="#07080A"/>
+            </linearGradient>
+            <linearGradient id="podium-top" x2="0" y2="1">
+              <stop offset="0" stop-color="#2A292D"/>
+              <stop offset="1" stop-color="#0E0F11"/>
+            </linearGradient>
+            <filter id="glow-tight" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+            <filter id="glow-wide" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+            <!-- One gothic arch, repeated at growing scales around the vanishing point to build the nave -->
+            <path id="arch" d="M-70 112V-70A140 140 0 0 1 0-191A140 140 0 0 1 70-70V112" vector-effect="non-scaling-stroke"/>
+            <path id="cross" d="M-6-56H6V-32H25V-21H6V-10H37V2H6V56H-6V2H-37V-10H-6V-21H-25V-32H-6Z" stroke-linejoin="round"/>
+            <path id="seal-top" d="M519.5 462a80.5 80.5 0 0 1 161 0"/>
+            <path id="seal-bottom" d="M511 462a89 89 0 0 0 178 0"/>
+            <symbol id="spotify" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol>
+          </defs>
+
+          <g>
+            <ellipse cx="600" cy="300" rx="760" ry="430" fill="url(#nave-halo)"/>
+            <g transform="translate(600 318)" fill="none" stroke="#E0483A">
+              <path d="M-70 112L-330 330H330L70 112Z" fill="url(#floor-light)" stroke="none" filter="url(#glow-wide)"/>
+              <use href="#arch" transform="scale(11.4)" stroke-opacity=".05"/>
+              <use href="#arch" transform="scale(8.3)" stroke-opacity=".07"/>
+              <use href="#arch" transform="scale(6.1)" stroke-opacity=".1"/>
+              <use href="#arch" transform="scale(4.55)" stroke-opacity=".14"/>
+              <use href="#arch" transform="scale(3.45)" stroke-opacity=".19"/>
+              <use href="#arch" transform="scale(2.65)" stroke-opacity=".26"/>
+              <use href="#arch" transform="scale(2.06)" stroke-opacity=".34"/>
+              <use href="#arch" transform="scale(1.62)" stroke-opacity=".46"/>
+              <use href="#arch" transform="scale(1.28)" stroke-opacity=".62"/>
+              <use href="#arch" fill="#FF5A45" stroke="none" filter="url(#glow-wide)" opacity=".75"/>
+              <use href="#arch" fill="url(#nave-light)" stroke="#FFD2C4" stroke-opacity=".8"/>
+            </g>
+          </g>
+
+          <!-- Two microphones, nobody at them -->
+          <g fill="none" stroke="#0A0A0C" stroke-linecap="round">
+            <path d="M560 338C558 300 566 286 578 262M640 338C642 300 634 286 622 262" stroke-width="4"/>
+            <path d="M578 262L586 243M622 262L614 243" stroke-width="13"/>
+          </g>
+
+          <g fill="none">
+            <path d="M446 352H754L736 640H464Z" fill="url(#podium-body)"/>
+            <path d="M446 352L464 640M754 352L736 640" stroke="#C22A20" stroke-opacity=".55"/>
+            <path d="M470 372H730L714 640H486Z" stroke="#B6975A" stroke-opacity=".22"/>
+            <path d="M418 330H782L764 356H436Z" fill="url(#podium-top)"/>
+            <path d="M418 330H782" stroke="#FFD2C4" stroke-opacity=".9" stroke-width="1.4"/>
+            <path d="M436 356H764" stroke="#B6975A" stroke-opacity=".5"/>
+          </g>
+
+          <g fill="none" stroke="#B6975A">
+            <circle cx="600" cy="462" r="98" stroke-width="1.6"/>
+            <circle cx="600" cy="462" r="94.5" stroke-width=".6"/>
+            <circle cx="600" cy="462" r="72" stroke-width=".8"/>
+            <circle cx="600" cy="462" r="68.5" stroke-width="1.6" stroke-dasharray=".1 4.3" stroke-linecap="round"/>
+          </g>
+          <g class="engraving" fill="#CDB27A">
+            <text><textPath href="#seal-top" startOffset="50%">MUSIC AWARDS</textPath></text>
+            <text><textPath href="#seal-bottom" startOffset="50%">ADAM STANCO</textPath></text>
+            <circle cx="516.8" cy="462" r="2.2"/>
+            <circle cx="683.2" cy="462" r="2.2"/>
+          </g>
+
+        </svg>
+        <svg class="neon" viewBox="-1400 0 4000 640" preserveAspectRatio="xMidYMid slice">
+          <g transform="translate(600 462) scale(.94)" fill="none">
+            <use href="#cross" stroke="#E0342A" stroke-width="10" filter="url(#glow-tight)"/>
+            <use href="#cross" stroke="#FF6A56" stroke-width="4.5"/>
+            <use href="#cross" stroke="#FFE9E0" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="stage">
+        <h1><span>Music</span> <span>Awards</span></h1>
+        <p class="byline"><strong>2026</strong> <span>By order of Adam Stanco</span></p>
+      </div>
+      <!-- Adam: an intro for the year can go here, e.g. <p class="preamble">...</p> -->
+    </header>
+
+    <section class="decree" aria-labelledby="album-2026">
+      <h2 id="album-2026">Album of the Year</h2>
+      <img src="https://i.scdn.co/image/ab67616d0000b273c02429c15cdba5c68d912efa" width="640" height="640" alt="Blood Of Your Empire cover: a white two-bar cross over Delacroix's painting of the Battle of Poitiers">
+      <div class="decree-text">
+        <p class="rank">01</p>
+        <h3>Blood Of Your&nbsp;Empire</h3>
+        <p class="artist">PRESIDENT</p>
+        <!-- Adam: a note on the album can go here, e.g. <p class="album-takeaway">...</p> -->
+        <a href="https://open.spotify.com/album/4RZYD8Q0pCPCs2cuW4CK4k" target="_blank" rel="noopener" class="decree-link">
+          Listen on Spotify
+          <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+        </a>
+        <svg class="notary" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <path id="notary-top" d="M36 100a64 64 0 0 1 128 0"/>
+            <path id="notary-bottom" d="M25 100a75 75 0 0 0 150 0"/>
+          </defs>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#8F1B1A" stroke-width="12" stroke-dasharray="5.05 5.05"/>
+          <circle cx="100" cy="100" r="88" fill="#8F1B1A"/>
+          <g fill="none" stroke="#EFE9DC" stroke-opacity=".55">
+            <circle cx="100" cy="100" r="81"/>
+            <circle cx="100" cy="100" r="54"/>
+          </g>
+          <g class="engraving" fill="#EFE9DC">
+            <text><textPath href="#notary-top" startOffset="50%">ALBUM OF THE YEAR</textPath></text>
+            <text><textPath href="#notary-bottom" startOffset="50%">2026</textPath></text>
+          </g>
+          <use href="#cross" transform="translate(100 100) scale(.72)" fill="#EFE9DC"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="roll" aria-labelledby="songs-2026">
+      <div class="roll-head">
+        <h2 id="songs-2026">Top 10 Songs</h2>
+        <p>Ten songs on eight lines.<br>PRESIDENT and Sylosis hold two each.</p>
+      </div>
+      <ol role="list">
+
+        <li>
+          <span class="rank">01</span>
+          <p class="artist">PRESIDENT</p>
+          <div class="songs">
+            <a href="https://open.spotify.com/track/5sdqwzp1kSHHqTFsyfhrZW" target="_blank" rel="noopener" title="Listen on Spotify">
+              <span>Destroy Me</span>
+              <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+            </a>
+            <a href="https://open.spotify.com/track/75kgR8V9p8sCqPzBB9ID9u" target="_blank" rel="noopener" title="Listen on Spotify">
+              <span>White Devil</span>
+              <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <span class="rank">02</span>
+          <p class="artist">Motionless In White</p>
+          <div class="songs">
+            <a href="https://open.spotify.com/track/46odPfzMypgxCBMUPmdKxr" target="_blank" rel="noopener" title="Listen on Spotify">
+              <span>Afraid Of The Dark</span>
+              <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <span class="rank">03</span>
+          <p class="artist">Atreyu</p>
+          <div class="songs">
+            <a href="https://open.spotify.com/track/4JQMbQK6139mYC1osRQK0b" target="_blank" rel="noopener" title="Listen on Spotify">
+              <span>All For You</span>
+              <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <span class="rank">04</span>
+          <p class="artist">STARSET</p>
+          <div class="songs">
+            <a href="https://open.spotify.com/track/3TwEwFAEwWsNszs1KyygNg" target="_blank" rel="noopener" title="Listen on Spotify">
+              <span>v 0 y a g e r <small>(Voyager)</small></span>
+              <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <span class="rank">05</span>
+          <p class="artist">Sylosis</p>
+          <div class="songs">
+            <a href="https://open.spotify.com/track/5o0irNTd67SrpigtecFYrd" target="_blank" rel="noopener" title="Listen on Spotify">
+              <span>Lacerations</span>
+              <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+            </a>
+            <a href="https://open.spotify.com/track/2xcQzoMgFfbvCjhVaQRNo4" target="_blank" rel="noopener" title="Listen on Spotify">
+              <span>Spared From The Guillotine</span>
+              <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <span class="rank">06</span>
+          <p class="artist">Archers</p>
+          <div class="songs">
+            <a href="https://open.spotify.com/track/4b1hBlMNH5mLnJfRhvBzhH" target="_blank" rel="noopener" title="Listen on Spotify">
+              <span>The Dirt</span>
+              <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <span class="rank">07</span>
+          <p class="artist">Ella Langley &amp; Morgan Wallen</p>
+          <div class="songs">
+            <a href="https://open.spotify.com/track/5aVBxVa0kz9uzv0F4gwdEn" target="_blank" rel="noopener" title="Listen on Spotify">
+              <span>I Can't Love You Anymore</span>
+              <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <span class="rank">08</span>
+          <p class="artist">ERRA</p>
+          <div class="songs">
+            <a href="https://open.spotify.com/track/2qDDbYmRMDTSWElnDKsqVa" target="_blank" rel="noopener" title="Listen on Spotify">
+              <span>stelliform</span>
+              <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
+            </a>
+          </div>
+        </li>
+
+      </ol>
+    </section>
+
+    <footer>
+      <p><strong>So ordered.</strong> Music Awards 2026 • Adam Stanco</p>
+    </footer>
+  </div>
+
+  <!-- ==================== 2025 ==================== -->
+  <div class="container year year-2025" id="year-2025" role="tabpanel" aria-labelledby="tab-2025">
     <header>
       <h1>2025 Music Awards</h1>
       <p class="subtitle">Adam Stanco</p>
@@ -602,5 +1586,57 @@
       <p>Curated with <span class="heart">♥</span> • 2025 • One-shot by Opus 4.5 in Cursor</p>
     </footer>
   </div>
+
+  </main>
+
+  <script>
+    // Year tabs. The URL hash is the single source of truth: the tabs are plain links to
+    // #2026 / #2025, so direct links, back/forward and open-in-new-tab all work natively.
+    // The panels are #year-2026 / #year-2025 on purpose: an id equal to the hash would make
+    // the browser jump to it and take keyboard focus off the tab.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+
+    function showYear() {
+      const year = yearInUrl() ?? YEARS[0];
+      document.documentElement.dataset.year = year;
+      document.title = `Music Awards${yearInUrl() ? ` ${year}` : ''} | Adam Stanco`;
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bar-bg');
+      for (const tab of tabs) {
+        const selected = tab.hash === `#${year}`;
+        tab.setAttribute('aria-selected', selected);
+        tab.tabIndex = selected ? 0 : -1;
+      }
+    }
+
+    addEventListener('hashchange', () => {
+      showYear();
+      scrollTo(0, 0);
+    });
+
+    // Arrow keys move between tabs, Space activates one (links only answer to Enter)
+    document.querySelector('[role="tablist"]').addEventListener('keydown', (event) => {
+      const current = tabs.indexOf(document.activeElement);
+      const target = {
+        ArrowRight: current + 1,
+        ArrowLeft: current - 1 + tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+        ' ': current,
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      const tab = tabs[target % tabs.length];
+      tab.focus();
+      tab.click();
+    });
+
+    showYear();
+
+    // Fetch every year's fonts once the page is idle, so switching never flashes a fallback face
+    addEventListener('load', () => {
+      const faces = ['900 1em Archivo', '1em "Manufacturing Consent"', '400 1em "Cormorant Garamond"', 'italic 400 1em "Cormorant Garamond"', '600 1em "Cormorant Garamond"'];
+      faces.forEach((face) => document.fonts.load(face));
+    });
+  </script>
 </body>
 </html>
