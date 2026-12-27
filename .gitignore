@@ -9,3 +9,6 @@ Thumbs.db
 # Node modules (in case you add any later)
 node_modules/
 
+# Local production build output
+dist/
+

@@ -3,7 +3,7 @@
   "private": true,
   "description": "Adam Stanco's Music Awards site",
   "scripts": {
-    "build": "node scripts/verify-site.js",
+    "build": "node scripts/build-static.js",
     "dev": "python3 -m http.server 4173"
   }
 }
