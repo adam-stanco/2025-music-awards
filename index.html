@@ -3,43 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2025 Music Awards</title>
+  <title>Music Awards · Adam Stanco</title>
+  <meta name="description" content="Adam Stanco's Music Awards — albums and standout tracks, year by year.">
+  <meta property="og:title" content="Music Awards · Adam Stanco">
+  <meta property="og:description" content="Adam Stanco's Music Awards — albums and standout tracks, year by year.">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0a09'/><circle cx='16' cy='16' r='12' fill='none' stroke='%23c4a46a' stroke-width='1.5'/><circle cx='16' cy='16' r='3' fill='%239a1c24'/></svg>">
   <style>
-    /* 
-      Design System: Autumnal, Restrained
-      Accent philosophy: One dominant red family; no competing hues
-      Contrast strategy: Value contrast over saturation
+    /*
+      Multi-year Music Awards
+      2025: autumnal, restrained crimson (original theme)
+      2026: PRESIDENT — obsidian, bone, blood crimson, tarnished gold
     */
     :root {
-      /* Background / Canvas */
       --bg-obsidian: #141314;
-      /* Surface / Panels */
       --bg-surface: #1F1D1F;
-      /* Borders / Dividers */
       --border-ash: #2E2B2E;
-
-      /* Primary Accents (Red family) */
       --accent-crimson: #8F2E3E;
       --accent-garnet: #6F1F2F;
       --accent-rose: #B46A7A;
-
-      /* Secondary Accents */
       --accent-mauve: #6C5961;
       --accent-plum: #4A3A41;
-
-      /* Typography */
       --text-primary: #E6E2E3;
       --text-secondary: #B7B1B4;
       --text-disabled: #7A7377;
-
-      /* Semantic */
       --success: #6E7A6A;
       --warning: #9A5A4A;
       --error: #7A1E2A;
-
-      /* Gradients */
       --gradient-accent: linear-gradient(135deg, #8F2E3E 0%, #6F1F2F 100%);
       --border-subtle: rgba(143, 46, 62, 0.15);
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --gold: #C4A46A;
+      --gold-dim: #8A7340;
+      --bone: #EFE6D6;
     }
 
     * {
@@ -48,16 +45,20 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      font-family: var(--font-body);
       background: var(--bg-obsidian);
       color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.7;
-      /* Subtle atmospheric gradient - very muted */
-      background-image: 
+      background-image:
         radial-gradient(ellipse at 20% 0%, rgba(143, 46, 62, 0.04) 0%, transparent 50%),
         radial-gradient(ellipse at 80% 100%, rgba(74, 58, 65, 0.03) 0%, transparent 50%);
+      transition: background-color 0.4s ease, color 0.4s ease;
     }
 
     .container {
@@ -66,11 +67,14 @@
       padding: 0 24px;
     }
 
-    /* Hero Section */
     header {
       text-align: center;
-      padding: 80px 0 60px;
+      padding: 64px 0 40px;
       position: relative;
+    }
+
+    body[data-year="2025"] header {
+      padding: 72px 0 48px;
     }
 
     header::after {
@@ -85,8 +89,18 @@
       opacity: 0.6;
     }
 
+    .site-kicker {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-rose);
+      margin-bottom: 10px;
+    }
+
     h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-display);
       font-size: clamp(2.5rem, 6vw, 4rem);
       font-weight: 600;
       letter-spacing: 2px;
@@ -95,7 +109,7 @@
     }
 
     .subtitle {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-display);
       font-size: 1.1rem;
       font-weight: 400;
       letter-spacing: 3px;
@@ -103,9 +117,64 @@
       color: var(--accent-rose);
     }
 
+    /* Year tabs */
+    .year-tabs {
+      display: inline-flex;
+      gap: 6px;
+      margin-top: 28px;
+      padding: 5px;
+      border: 1px solid var(--border-ash);
+      background: var(--bg-surface);
+      border-radius: 999px;
+    }
+
+    .year-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .year-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .year-tab[aria-selected="true"] {
+      background: var(--gradient-accent);
+      color: var(--text-primary);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .year-tab:focus-visible {
+      outline: 2px solid var(--accent-rose);
+      outline-offset: 3px;
+    }
+
+    .year-panel[hidden] {
+      display: none;
+    }
+
+    .year-heading {
+      font-family: var(--font-display);
+      text-align: center;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin: 48px 0 0;
+      color: var(--text-primary);
+    }
+
     .preamble {
       max-width: 750px;
-      margin: 50px auto 70px;
+      margin: 36px auto 70px;
       font-size: 1.15rem;
       font-weight: 400;
       color: var(--text-secondary);
@@ -115,9 +184,8 @@
       line-height: 1.9;
     }
 
-    /* Section Titles */
     .section-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-display);
       font-size: 1.6rem;
       font-weight: 500;
       margin-bottom: 40px;
@@ -139,7 +207,6 @@
       color: var(--text-primary);
     }
 
-    /* Albums Grid */
     .albums-section {
       margin-bottom: 100px;
     }
@@ -157,7 +224,7 @@
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 28px;
-      transition: border-color 0.3s ease;
+      transition: border-color 0.3s ease, background 0.3s ease;
       position: relative;
       overflow: hidden;
     }
@@ -183,7 +250,7 @@
     }
 
     .album-rank {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-display);
       font-size: 2.5rem;
       font-weight: 300;
       color: var(--accent-mauve);
@@ -200,7 +267,7 @@
     }
 
     .album-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-display);
       font-size: 1.4rem;
       font-weight: 600;
       color: var(--text-primary);
@@ -247,7 +314,6 @@
       fill: currentColor;
     }
 
-    /* Songs Section */
     .songs-section {
       margin-bottom: 100px;
     }
@@ -275,7 +341,7 @@
     }
 
     .song-number {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-display);
       font-size: 0.95rem;
       color: var(--accent-mauve);
       opacity: 0.6;
@@ -297,6 +363,12 @@
     .song-artist {
       font-size: 0.85rem;
       color: var(--text-secondary);
+    }
+
+    .song-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .song-link {
@@ -323,7 +395,24 @@
       fill: currentColor;
     }
 
-    /* Footer */
+    .song-title-link {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .song-title-link:hover {
+      color: var(--accent-rose);
+      border-bottom-color: currentColor;
+    }
+
+    .song-amp {
+      color: var(--text-disabled);
+      padding: 0 0.35em;
+      font-weight: 400;
+    }
+
     footer {
       text-align: center;
       padding: 60px 0;
@@ -336,7 +425,236 @@
       color: var(--accent-crimson);
     }
 
-    /* Responsive */
+    /* 2026 PRESIDENT theme */
+    body[data-year="2026"] {
+      --bg-obsidian: #0b0a09;
+      --bg-surface: #141210;
+      --border-ash: #2c261c;
+      --accent-crimson: #9a1c24;
+      --accent-garnet: #6e1218;
+      --accent-rose: #c4a46a;
+      --accent-mauve: #8a7340;
+      --accent-plum: #3a2c1c;
+      --text-primary: #efe6d6;
+      --text-secondary: #c4b8a4;
+      --text-disabled: #7a7064;
+      --gradient-accent: linear-gradient(135deg, #9a1c24 0%, #6e1218 100%);
+      --border-subtle: rgba(196, 164, 106, 0.18);
+      --font-display: 'Cinzel', 'Times New Roman', serif;
+      --font-body: 'Cormorant Garamond', Georgia, serif;
+      background-color: #0b0a09;
+      background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(154, 28, 36, 0.16) 0%, transparent 46%),
+        radial-gradient(ellipse at 80% 110%, rgba(196, 164, 106, 0.07) 0%, transparent 42%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 28%);
+    }
+
+    body[data-year="2026"] header {
+      padding-top: 48px;
+    }
+
+    body[data-year="2026"] header::after {
+      width: 140px;
+      background: linear-gradient(90deg, transparent, #c4a46a, #9a1c24, #c4a46a, transparent);
+      opacity: 0.85;
+      height: 1px;
+    }
+
+    .seal {
+      display: none;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 18px;
+    }
+
+    body[data-year="2026"] .seal {
+      display: block;
+    }
+
+    body[data-year="2026"] h1 {
+      letter-spacing: 0.28em;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: clamp(1.8rem, 5vw, 3.1rem);
+    }
+
+    body[data-year="2026"] .site-kicker,
+    body[data-year="2026"] .subtitle {
+      color: #c4a46a;
+      letter-spacing: 0.38em;
+    }
+
+    .campaign-line {
+      display: none;
+      margin-top: 18px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: #d4b56a;
+    }
+
+    body[data-year="2026"] .campaign-line {
+      display: block;
+    }
+
+    body[data-year="2026"] .year-tabs {
+      border-color: #3a3124;
+      background: #100e0c;
+      box-shadow: inset 0 0 0 1px rgba(196, 164, 106, 0.08);
+    }
+
+    body[data-year="2026"] .year-tab {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
+    }
+
+    body[data-year="2026"] .year-tab[aria-selected="true"] {
+      background: linear-gradient(180deg, #b08948 0%, #8a6a32 100%);
+      color: #140f0a;
+    }
+
+    body[data-year="2026"] .year-heading {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+      color: #c4a46a;
+    }
+
+    body[data-year="2026"] .preamble {
+      font-style: normal;
+      letter-spacing: 0.04em;
+      max-width: 640px;
+    }
+
+    body[data-year="2026"] .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    body[data-year="2026"] .section-title::before,
+    body[data-year="2026"] .section-title::after {
+      background: linear-gradient(90deg, transparent, #8a7340, transparent);
+    }
+
+    body[data-year="2026"] .album-card {
+      border-color: #3a3124;
+      background:
+        linear-gradient(180deg, rgba(196, 164, 106, 0.05), transparent 40%),
+        #141210;
+      box-shadow: inset 0 0 0 1px rgba(196, 164, 106, 0.08);
+      padding: 40px 36px;
+    }
+
+    body[data-year="2026"] .album-card::before {
+      width: 3px;
+      background: linear-gradient(180deg, #c4a46a, #9a1c24);
+      opacity: 1;
+    }
+
+    body[data-year="2026"] .album-card:hover {
+      border-color: #8a7340;
+    }
+
+    body[data-year="2026"] .album-rank {
+      font-family: 'Cinzel', serif;
+      color: #c4a46a;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    body[data-year="2026"] .album-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    body[data-year="2026"] .album-artist {
+      color: #c4a46a;
+      letter-spacing: 0.32em;
+    }
+
+    body[data-year="2026"] .album-link {
+      color: #c4a46a;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+    }
+
+    body[data-year="2026"] .song-item {
+      border: 1px solid #241f18;
+      background: #12100e;
+    }
+
+    body[data-year="2026"] .song-item:hover {
+      border-color: #8a7340;
+      background: rgba(154, 28, 36, 0.08);
+    }
+
+    body[data-year="2026"] .song-number {
+      font-family: 'Cinzel', serif;
+      color: #c4a46a;
+      opacity: 0.8;
+    }
+
+    body[data-year="2026"] .song-track {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+
+    body[data-year="2026"] .song-artist {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: #c4a46a;
+    }
+
+    body[data-year="2026"] .song-link {
+      background: #2a2218;
+      color: #c4a46a;
+      border: 1px solid #3a3124;
+    }
+
+    body[data-year="2026"] .song-link:hover {
+      background: #9a1c24;
+      color: #efe6d6;
+      border-color: #9a1c24;
+    }
+
+    body[data-year="2026"] .song-title-link:hover {
+      color: #c4a46a;
+    }
+
+    .decree-label {
+      display: none;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #d4b56a;
+      margin-bottom: 4px;
+    }
+
+    body[data-year="2026"] .decree-label {
+      display: block;
+    }
+
+    body[data-year="2026"] footer {
+      border-top-color: #2c261c;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      color: #c4b8a4;
+    }
+
     @media (max-width: 700px) {
       .album-card {
         grid-template-columns: 1fr;
@@ -356,9 +674,16 @@
       .song-number {
         display: none;
       }
+
+      .year-tab {
+        padding: 10px 22px;
+      }
+
+      body[data-year="2026"] h1 {
+        letter-spacing: 0.16em;
+      }
     }
 
-    /* Animations - more subtle */
     @keyframes fadeInUp {
       from {
         opacity: 0;
@@ -393,214 +718,448 @@
     .song-item:nth-child(9) { animation-delay: 0.29s; }
     .song-item:nth-child(10) { animation-delay: 0.32s; }
   </style>
-  <!-- Cormorant Garamond for a refined serif look -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-year="2026">
   <div class="container">
     <header>
-      <h1>2025 Music Awards</h1>
-      <p class="subtitle">Adam Stanco</p>
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#c4a46a" stroke-width="1.2"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#9a1c24" stroke-width="0.8"/>
+        <circle cx="60" cy="60" r="36" fill="none" stroke="#c4a46a" stroke-width="0.6" opacity="0.7"/>
+        <path d="M60 28 L64 52 L88 52 L68 66 L76 90 L60 76 L44 90 L52 66 L32 52 L56 52 Z" fill="none" stroke="#c4a46a" stroke-width="1.1"/>
+        <circle cx="60" cy="60" r="4" fill="#9a1c24"/>
+      </svg>
+      <p class="site-kicker">Adam Stanco</p>
+      <h1>Music Awards</h1>
+      <p class="subtitle">Albums &amp; standout tracks</p>
+      <p class="campaign-line">Campaign HQ · MMXXVI</p>
+      <div class="year-tabs" role="tablist" aria-label="Award year">
+        <button class="year-tab" role="tab" id="tab-2026" aria-controls="panel-2026" aria-selected="true" data-year="2026">2026</button>
+        <button class="year-tab" role="tab" id="tab-2025" aria-controls="panel-2025" aria-selected="false" data-year="2025">2025</button>
+      </div>
     </header>
 
-    <p class="preamble">
-      2025 was a surprisingly blessed year for music. I spent the year listening casually without fixating on one 'golden album,' but looking back, the depth of quality was incredible. I had to cut far more than I expected to reach this final list.
-    </p>
+    <div class="year-panel" id="panel-2026" role="tabpanel" aria-labelledby="tab-2026">
+      <h2 class="year-heading">2026</h2>
+      <p class="preamble">Album of the Year and Top 10 Songs.</p>
 
-    <section class="albums-section">
-      <h2 class="section-title"><span>Albums of the Year</span></h2>
-      <div class="albums-grid">
+      <section class="albums-section">
+        <h2 class="section-title"><span>Album of the Year</span></h2>
+        <div class="albums-grid">
+          <article class="album-card animate-in">
+            <div class="album-rank">01</div>
+            <div class="album-content">
+              <span class="decree-label">The Decree</span>
+              <span class="album-artist">PRESIDENT</span>
+              <h3 class="album-title">Blood Of Your Empire</h3>
+              <a href="https://open.spotify.com/album/4RZYD8Q0pCPCs2cuW4CK4k" target="_blank" rel="noopener" class="album-link">
+                Listen on Spotify
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
 
-        <article class="album-card animate-in">
-          <div class="album-rank">01</div>
-          <div class="album-content">
-            <span class="album-artist">Sleep Token</span>
-            <h3 class="album-title">Even in Arcadia</h3>
-            <p class="album-takeaway">They leaned into their magic. Following their breakout success, this feels purpose-built to amplify the atmospheric technicality that made them famous. It's a deep, intentional record that proves they are only getting better.</p>
-            <a href="https://open.spotify.com/album/1lS7FeRcSUuIGqyg99UGpj?si=2NskYEG0SXi28Um6gbKQ8g" target="_blank" rel="noopener" class="album-link">
-              Listen on Spotify
-              <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+      <section class="songs-section">
+        <h2 class="section-title"><span>Top 10 Songs</span></h2>
+        <div class="songs-list">
+          <div class="song-item">
+            <span class="song-number">01</span>
+            <div class="song-info">
+              <span class="song-track">
+                <a class="song-title-link" href="https://open.spotify.com/track/5sdqwzp1kSHHqTFsyfhrZW" target="_blank" rel="noopener">Destroy Me</a>
+                <span class="song-amp">&amp;</span>
+                <a class="song-title-link" href="https://open.spotify.com/track/75kgR8V9p8sCqPzBB9ID9u" target="_blank" rel="noopener">White Devil</a>
+              </span>
+              <span class="song-artist">PRESIDENT</span>
+            </div>
+            <div class="song-links">
+              <a href="https://open.spotify.com/track/5sdqwzp1kSHHqTFsyfhrZW" target="_blank" rel="noopener" class="song-link" title="Destroy Me on Spotify" aria-label="Destroy Me on Spotify">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+              <a href="https://open.spotify.com/track/75kgR8V9p8sCqPzBB9ID9u" target="_blank" rel="noopener" class="song-link" title="White Devil on Spotify" aria-label="White Devil on Spotify">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="song-item">
+            <span class="song-number">02</span>
+            <div class="song-info">
+              <span class="song-track">
+                <a class="song-title-link" href="https://open.spotify.com/track/46odPfzMypgxCBMUPmdKxr" target="_blank" rel="noopener">Afraid Of The Dark</a>
+              </span>
+              <span class="song-artist">Motionless In White</span>
+            </div>
+            <div class="song-links">
+              <a href="https://open.spotify.com/track/46odPfzMypgxCBMUPmdKxr" target="_blank" rel="noopener" class="song-link" title="Afraid Of The Dark on Spotify" aria-label="Afraid Of The Dark on Spotify">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="song-item">
+            <span class="song-number">03</span>
+            <div class="song-info">
+              <span class="song-track">
+                <a class="song-title-link" href="https://open.spotify.com/track/4JQMbQK6139mYC1osRQK0b" target="_blank" rel="noopener">All For You</a>
+              </span>
+              <span class="song-artist">Atreyu</span>
+            </div>
+            <div class="song-links">
+              <a href="https://open.spotify.com/track/4JQMbQK6139mYC1osRQK0b" target="_blank" rel="noopener" class="song-link" title="All For You on Spotify" aria-label="All For You on Spotify">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="song-item">
+            <span class="song-number">04</span>
+            <div class="song-info">
+              <span class="song-track">
+                <a class="song-title-link" href="https://open.spotify.com/track/3TwEwFAEwWsNszs1KyygNg" target="_blank" rel="noopener">v 0 y a g e r</a>
+              </span>
+              <span class="song-artist">STARSET</span>
+            </div>
+            <div class="song-links">
+              <a href="https://open.spotify.com/track/3TwEwFAEwWsNszs1KyygNg" target="_blank" rel="noopener" class="song-link" title="v 0 y a g e r on Spotify" aria-label="Voyager on Spotify">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="song-item">
+            <span class="song-number">05</span>
+            <div class="song-info">
+              <span class="song-track">
+                <a class="song-title-link" href="https://open.spotify.com/track/5o0irNTd67SrpigtecFYrd" target="_blank" rel="noopener">Lacerations</a>
+                <span class="song-amp">&amp;</span>
+                <a class="song-title-link" href="https://open.spotify.com/track/2xcQzoMgFfbvCjhVaQRNo4" target="_blank" rel="noopener">Spared From The Guillotine</a>
+              </span>
+              <span class="song-artist">Sylosis</span>
+            </div>
+            <div class="song-links">
+              <a href="https://open.spotify.com/track/5o0irNTd67SrpigtecFYrd" target="_blank" rel="noopener" class="song-link" title="Lacerations on Spotify" aria-label="Lacerations on Spotify">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+              <a href="https://open.spotify.com/track/2xcQzoMgFfbvCjhVaQRNo4" target="_blank" rel="noopener" class="song-link" title="Spared From The Guillotine on Spotify" aria-label="Spared From The Guillotine on Spotify">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="song-item">
+            <span class="song-number">06</span>
+            <div class="song-info">
+              <span class="song-track">
+                <a class="song-title-link" href="https://open.spotify.com/track/4b1hBlMNH5mLnJfRhvBzhH" target="_blank" rel="noopener">The Dirt</a>
+              </span>
+              <span class="song-artist">Archers</span>
+            </div>
+            <div class="song-links">
+              <a href="https://open.spotify.com/track/4b1hBlMNH5mLnJfRhvBzhH" target="_blank" rel="noopener" class="song-link" title="The Dirt on Spotify" aria-label="The Dirt on Spotify">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="song-item">
+            <span class="song-number">07</span>
+            <div class="song-info">
+              <span class="song-track">
+                <a class="song-title-link" href="https://open.spotify.com/track/5aVBxVa0kz9uzv0F4gwdEn" target="_blank" rel="noopener">I Can't Love You Anymore</a>
+              </span>
+              <span class="song-artist">Ella Langley &amp; Morgan Wallen</span>
+            </div>
+            <div class="song-links">
+              <a href="https://open.spotify.com/track/5aVBxVa0kz9uzv0F4gwdEn" target="_blank" rel="noopener" class="song-link" title="I Can't Love You Anymore on Spotify" aria-label="I Can't Love You Anymore on Spotify">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="song-item">
+            <span class="song-number">08</span>
+            <div class="song-info">
+              <span class="song-track">
+                <a class="song-title-link" href="https://open.spotify.com/track/2qDDbYmRMDTSWElnDKsqVa" target="_blank" rel="noopener">stelliform</a>
+              </span>
+              <span class="song-artist">ERRA</span>
+            </div>
+            <div class="song-links">
+              <a href="https://open.spotify.com/track/2qDDbYmRMDTSWElnDKsqVa" target="_blank" rel="noopener" class="song-link" title="stelliform on Spotify" aria-label="stelliform on Spotify">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Adam Stanco · Music Awards · 2026</p>
+      </footer>
+    </div>
+
+    <div class="year-panel" id="panel-2025" role="tabpanel" aria-labelledby="tab-2025" hidden>
+      <h2 class="year-heading">2025 Music Awards</h2>
+      <p class="preamble">
+        2025 was a surprisingly blessed year for music. I spent the year listening casually without fixating on one 'golden album,' but looking back, the depth of quality was incredible. I had to cut far more than I expected to reach this final list.
+      </p>
+
+      <section class="albums-section">
+        <h2 class="section-title"><span>Albums of the Year</span></h2>
+        <div class="albums-grid">
+
+          <article class="album-card animate-in">
+            <div class="album-rank">01</div>
+            <div class="album-content">
+              <span class="album-artist">Sleep Token</span>
+              <h3 class="album-title">Even in Arcadia</h3>
+              <p class="album-takeaway">They leaned into their magic. Following their breakout success, this feels purpose-built to amplify the atmospheric technicality that made them famous. It's a deep, intentional record that proves they are only getting better.</p>
+              <a href="https://open.spotify.com/album/1lS7FeRcSUuIGqyg99UGpj?si=2NskYEG0SXi28Um6gbKQ8g" target="_blank" rel="noopener" class="album-link">
+                Listen on Spotify
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="album-card animate-in">
+            <div class="album-rank">02</div>
+            <div class="album-content">
+              <span class="album-artist">Various Artists</span>
+              <h3 class="album-title">Kimetsu No Yaiba (Demon Slayer) OST</h3>
+              <p class="album-takeaway">My workout partner for the last nine months. The genius of this OST is the character leitmotifs; hearing individual themes weave together and evolve during battle sequences provides a sense of progression that most albums can't match.</p>
+              <a href="https://open.spotify.com/playlist/606VMOBcr2fP0gPaxEvABo?si=D3G5ecfJSO-EbyB3pJOH-A" target="_blank" rel="noopener" class="album-link">
+                Listen on Spotify
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="album-card animate-in">
+            <div class="album-rank">03</div>
+            <div class="album-content">
+              <span class="album-artist">Lorien Testard</span>
+              <h3 class="album-title">Clair Obscur: Expedition 33 OST</h3>
+              <p class="album-takeaway">It isn't hyperbole: this is the greatest video game soundtrack ever made. It's a staggering blend of progressive classical, funk, jazz, and metal: a rare score that is technically complex yet remains deeply emotionally resonant.</p>
+              <a href="https://open.spotify.com/album/5epJvt9jHbYI1j6WqCppGc?si=0lgAPPNuRb-8QGWy-Nm7SQ" target="_blank" rel="noopener" class="album-link">
+                Listen on Spotify
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="album-card animate-in">
+            <div class="album-rank">04</div>
+            <div class="album-content">
+              <span class="album-artist">Dreamwake</span>
+              <h3 class="album-title">The Lost Years</h3>
+              <p class="album-takeaway">A hidden gem out of Connecticut. Dreamwake has perfectly bridged the gap between heavy metalcore and retro synthwave. It's a niche aesthetic executed with moments that feel genuinely special and cinematic.</p>
+              <a href="https://open.spotify.com/album/1qieQyF7p0nS5cAQvLUgLT?si=cgY1_nZ6Q7ShsyqUi2pVxQ" target="_blank" rel="noopener" class="album-link">
+                Listen on Spotify
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="album-card animate-in">
+            <div class="album-rank">05</div>
+            <div class="album-content">
+              <span class="album-artist">Three Days Grace</span>
+              <h3 class="album-title">Alienation</h3>
+              <p class="album-takeaway">The ultimate 'Beautiful Mid' album. It's unapologetic, satisfying rock. The real draw is the return of OG frontman Adam Gontier; hearing him trade vocals with Matt Walst on tracks built for their dual-threat dynamic is a treat for long-time fans.</p>
+              <a href="https://open.spotify.com/album/3qNCqYQyWvvgTapGWLTQsk?si=ymf5nLBHQIGWQnm2OUtQZw" target="_blank" rel="noopener" class="album-link">
+                Listen on Spotify
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="songs-section">
+        <h2 class="section-title"><span>Standout Tracks</span></h2>
+        <div class="songs-list">
+
+          <div class="song-item">
+            <span class="song-number">01</span>
+            <div class="song-info">
+              <span class="song-track">Infinite Baths &amp; Emergence</span>
+              <span class="song-artist">Sleep Token</span>
+            </div>
+            <a href="https://open.spotify.com/track/3lGs8BwNj35qaBx3uSOQdR?si=3d263d7138244016" target="_blank" rel="noopener" class="song-link" title="Listen">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </a>
           </div>
-        </article>
 
-        <article class="album-card animate-in">
-          <div class="album-rank">02</div>
-          <div class="album-content">
-            <span class="album-artist">Various Artists</span>
-            <h3 class="album-title">Kimetsu No Yaiba (Demon Slayer) OST</h3>
-            <p class="album-takeaway">My workout partner for the last nine months. The genius of this OST is the character leitmotifs; hearing individual themes weave together and evolve during battle sequences provides a sense of progression that most albums can't match.</p>
-            <a href="https://open.spotify.com/playlist/606VMOBcr2fP0gPaxEvABo?si=D3G5ecfJSO-EbyB3pJOH-A" target="_blank" rel="noopener" class="album-link">
-              Listen on Spotify
-              <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          <div class="song-item">
+            <span class="song-number">02</span>
+            <div class="song-info">
+              <span class="song-track">Searching for Tomorrow &amp; Someone Who Can</span>
+              <span class="song-artist">Coheed &amp; Cambria</span>
+            </div>
+            <a href="https://open.spotify.com/track/7MQBFD3MuBwQQPRM1Hc6oZ?si=7244c04628384170" target="_blank" rel="noopener" class="song-link" title="Listen">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </a>
           </div>
-        </article>
 
-        <article class="album-card animate-in">
-          <div class="album-rank">03</div>
-          <div class="album-content">
-            <span class="album-artist">Lorien Testard</span>
-            <h3 class="album-title">Clair Obscur: Expedition 33 OST</h3>
-            <p class="album-takeaway">It isn't hyperbole: this is the greatest video game soundtrack ever made. It's a staggering blend of progressive classical, funk, jazz, and metal: a rare score that is technically complex yet remains deeply emotionally resonant.</p>
-            <a href="https://open.spotify.com/album/5epJvt9jHbYI1j6WqCppGc?si=0lgAPPNuRb-8QGWy-Nm7SQ" target="_blank" rel="noopener" class="album-link">
-              Listen on Spotify
-              <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          <div class="song-item">
+            <span class="song-number">03</span>
+            <div class="song-info">
+              <span class="song-track">Restart</span>
+              <span class="song-artist">Shrezzers</span>
+            </div>
+            <a href="https://open.spotify.com/track/0AqeWuKztRf3OoxBp1evTM?si=49cdf33651fd4397" target="_blank" rel="noopener" class="song-link" title="Listen">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </a>
           </div>
-        </article>
 
-        <article class="album-card animate-in">
-          <div class="album-rank">04</div>
-          <div class="album-content">
-            <span class="album-artist">Dreamwake</span>
-            <h3 class="album-title">The Lost Years</h3>
-            <p class="album-takeaway">A hidden gem out of Connecticut. Dreamwake has perfectly bridged the gap between heavy metalcore and retro synthwave. It's a niche aesthetic executed with moments that feel genuinely special and cinematic.</p>
-            <a href="https://open.spotify.com/album/1qieQyF7p0nS5cAQvLUgLT?si=cgY1_nZ6Q7ShsyqUi2pVxQ" target="_blank" rel="noopener" class="album-link">
-              Listen on Spotify
-              <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          <div class="song-item">
+            <span class="song-number">04</span>
+            <div class="song-info">
+              <span class="song-track">Afterglow &amp; Stargazer</span>
+              <span class="song-artist">Dreamwake</span>
+            </div>
+            <a href="https://open.spotify.com/track/4QHszUpNLrYFD1yHCzQrVF?si=75cca5a200c347ab" target="_blank" rel="noopener" class="song-link" title="Listen">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </a>
           </div>
-        </article>
 
-        <article class="album-card animate-in">
-          <div class="album-rank">05</div>
-          <div class="album-content">
-            <span class="album-artist">Three Days Grace</span>
-            <h3 class="album-title">Alienation</h3>
-            <p class="album-takeaway">The ultimate 'Beautiful Mid' album. It's unapologetic, satisfying rock. The real draw is the return of OG frontman Adam Gontier; hearing him trade vocals with Matt Walst on tracks built for their dual-threat dynamic is a treat for long-time fans.</p>
-            <a href="https://open.spotify.com/album/3qNCqYQyWvvgTapGWLTQsk?si=ymf5nLBHQIGWQnm2OUtQZw" target="_blank" rel="noopener" class="album-link">
-              Listen on Spotify
-              <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          <div class="song-item">
+            <span class="song-number">05</span>
+            <div class="song-info">
+              <span class="song-track">Bekhauf</span>
+              <span class="song-artist">Bloodywood</span>
+            </div>
+            <a href="https://open.spotify.com/track/5j0WY6cTRud78QFLdfaS2N?si=688bf81f782c451e" target="_blank" rel="noopener" class="song-link" title="Listen">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </a>
           </div>
-        </article>
 
-      </div>
-    </section>
-
-    <section class="songs-section">
-      <h2 class="section-title"><span>Standout Tracks</span></h2>
-      <div class="songs-list">
-
-        <div class="song-item">
-          <span class="song-number">01</span>
-          <div class="song-info">
-            <span class="song-track">Infinite Baths & Emergence</span>
-            <span class="song-artist">Sleep Token</span>
+          <div class="song-item">
+            <span class="song-number">06</span>
+            <div class="song-info">
+              <span class="song-track">Zombie Lady &amp; Next Summer</span>
+              <span class="song-artist">Damiano David</span>
+            </div>
+            <a href="https://open.spotify.com/track/6xZCDUaY4XzlhCSHKSW7rf?si=7e13348b23d44cff" target="_blank" rel="noopener" class="song-link" title="Listen">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </a>
           </div>
-          <a href="https://open.spotify.com/track/3lGs8BwNj35qaBx3uSOQdR?si=3d263d7138244016" target="_blank" rel="noopener" class="song-link" title="Listen">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </a>
-        </div>
 
-        <div class="song-item">
-          <span class="song-number">02</span>
-          <div class="song-info">
-            <span class="song-track">Searching for Tomorrow & Someone Who Can</span>
-            <span class="song-artist">Coheed & Cambria</span>
+          <div class="song-item">
+            <span class="song-number">07</span>
+            <div class="song-info">
+              <span class="song-track">We Lost / Lumière / Alicia</span>
+              <span class="song-artist">Lorien Testard</span>
+            </div>
+            <a href="https://open.spotify.com/track/5Lmm7qSfBqeFqLMi0zlhCJ?si=441a56f8da43446e" target="_blank" rel="noopener" class="song-link" title="Listen">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </a>
           </div>
-          <a href="https://open.spotify.com/track/7MQBFD3MuBwQQPRM1Hc6oZ?si=7244c04628384170" target="_blank" rel="noopener" class="song-link" title="Listen">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </a>
-        </div>
 
-        <div class="song-item">
-          <span class="song-number">03</span>
-          <div class="song-info">
-            <span class="song-track">Restart</span>
-            <span class="song-artist">Shrezzers</span>
+          <div class="song-item">
+            <span class="song-number">08</span>
+            <div class="song-info">
+              <span class="song-track">Akaza vs. Giyu &amp; Tanjiro</span>
+              <span class="song-artist">Diegor Mitre</span>
+            </div>
+            <a href="https://open.spotify.com/track/6VDnLSP2dhvqgGtEWVxO52?si=cc4f4e6fd8f343c7" target="_blank" rel="noopener" class="song-link" title="Watch on YouTube">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </a>
           </div>
-          <a href="https://open.spotify.com/track/0AqeWuKztRf3OoxBp1evTM?si=49cdf33651fd4397" target="_blank" rel="noopener" class="song-link" title="Listen">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </a>
-        </div>
 
-        <div class="song-item">
-          <span class="song-number">04</span>
-          <div class="song-info">
-            <span class="song-track">Afterglow & Stargazer</span>
-            <span class="song-artist">Dreamwake</span>
+          <div class="song-item">
+            <span class="song-number">09</span>
+            <div class="song-info">
+              <span class="song-track">The Devil In You</span>
+              <span class="song-artist">Alesti</span>
+            </div>
+            <a href="https://open.spotify.com/track/4ogrDV4UP39bLHpft95xBA?si=15537ad2eeed4671" target="_blank" rel="noopener" class="song-link" title="Listen">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </a>
           </div>
-          <a href="https://open.spotify.com/track/4QHszUpNLrYFD1yHCzQrVF?si=75cca5a200c347ab" target="_blank" rel="noopener" class="song-link" title="Listen">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </a>
-        </div>
 
-        <div class="song-item">
-          <span class="song-number">05</span>
-          <div class="song-info">
-            <span class="song-track">Bekhauf</span>
-            <span class="song-artist">Bloodywood</span>
+          <div class="song-item">
+            <span class="song-number">10</span>
+            <div class="song-info">
+              <span class="song-track">Apologies</span>
+              <span class="song-artist">Three Days Grace</span>
+            </div>
+            <a href="https://open.spotify.com/track/3iTgpxcDmPDMw0n9IJYG3S?si=1e8d2ed158df4639" target="_blank" rel="noopener" class="song-link" title="Listen">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </a>
           </div>
-          <a href="https://open.spotify.com/track/5j0WY6cTRud78QFLdfaS2N?si=688bf81f782c451e" target="_blank" rel="noopener" class="song-link" title="Listen">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </a>
+
         </div>
+      </section>
 
-        <div class="song-item">
-          <span class="song-number">06</span>
-          <div class="song-info">
-            <span class="song-track">Zombie Lady & Next Summer</span>
-            <span class="song-artist">Damiano David</span>
-          </div>
-          <a href="https://open.spotify.com/track/6xZCDUaY4XzlhCSHKSW7rf?si=7e13348b23d44cff" target="_blank" rel="noopener" class="song-link" title="Listen">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </a>
-        </div>
-
-        <div class="song-item">
-          <span class="song-number">07</span>
-          <div class="song-info">
-            <span class="song-track">We Lost / Lumière / Alicia</span>
-            <span class="song-artist">Lorien Testard</span>
-          </div>
-          <a href="https://open.spotify.com/track/5Lmm7qSfBqeFqLMi0zlhCJ?si=441a56f8da43446e" target="_blank" rel="noopener" class="song-link" title="Listen">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </a>
-        </div>
-
-        <div class="song-item">
-          <span class="song-number">08</span>
-          <div class="song-info">
-            <span class="song-track">Akaza vs. Giyu & Tanjiro</span>
-            <span class="song-artist">Diegor Mitre</span>
-          </div>
-          <a href="https://open.spotify.com/track/6VDnLSP2dhvqgGtEWVxO52?si=cc4f4e6fd8f343c7" target="_blank" rel="noopener" class="song-link" title="Watch on YouTube">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </a>
-        </div>
-
-        <div class="song-item">
-          <span class="song-number">09</span>
-          <div class="song-info">
-            <span class="song-track">The Devil In You</span>
-            <span class="song-artist">Alesti</span>
-          </div>
-          <a href="https://open.spotify.com/track/4ogrDV4UP39bLHpft95xBA?si=15537ad2eeed4671" target="_blank" rel="noopener" class="song-link" title="Listen">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </a>
-        </div>
-
-        <div class="song-item">
-          <span class="song-number">10</span>
-          <div class="song-info">
-            <span class="song-track">Apologies</span>
-            <span class="song-artist">Three Days Grace</span>
-          </div>
-          <a href="https://open.spotify.com/track/3iTgpxcDmPDMw0n9IJYG3S?si=1e8d2ed158df4639" target="_blank" rel="noopener" class="song-link" title="Listen">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <footer>
-      <p>Curated with <span class="heart">♥</span> • 2025 • One-shot by Opus 4.5 in Cursor</p>
-    </footer>
+      <footer>
+        <p>Curated with <span class="heart">♥</span> • 2025 • One-shot by Opus 4.5 in Cursor</p>
+      </footer>
+    </div>
   </div>
+
+  <script>
+    // Year tabs stay in sync with the URL hash so either year can be linked directly.
+    (function () {
+      const YEARS = ["2026", "2025"];
+      const tabs = Array.from(document.querySelectorAll(".year-tab"));
+      const panels = {
+        "2026": document.getElementById("panel-2026"),
+        "2025": document.getElementById("panel-2025"),
+      };
+
+      function yearFromUrl() {
+        const hash = (location.hash || "").replace("#", "");
+        if (YEARS.includes(hash)) return hash;
+        const queryYear = new URLSearchParams(location.search).get("year");
+        if (YEARS.includes(queryYear)) return queryYear;
+        return "2026";
+      }
+
+      function setYear(year, updateHash) {
+        document.body.dataset.year = year;
+        document.title = year + " · Music Awards · Adam Stanco";
+        tabs.forEach(function (tab) {
+          const selected = tab.dataset.year === year;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        YEARS.forEach(function (id) {
+          panels[id].hidden = id !== year;
+        });
+        if (updateHash && location.hash !== "#" + year) {
+          history.replaceState(null, "", "#" + year);
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          setYear(tab.dataset.year, true);
+        });
+      });
+
+      document.querySelector(".year-tabs").addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const current = document.body.dataset.year;
+        const next = current === "2026" ? "2025" : "2026";
+        setYear(next, true);
+        document.getElementById("tab-" + next).focus();
+      });
+
+      window.addEventListener("hashchange", function () {
+        setYear(yearFromUrl(), false);
+      });
+
+      setYear(yearFromUrl(), true);
+    })();
+  </script>
 </body>
 </html>
