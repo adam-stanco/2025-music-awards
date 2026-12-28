@@ -645,10 +645,11 @@
       outline-offset: 3px;
     }
 
+    /* Same column width as the 2025 page */
     .stage,
     .decree,
     .roll {
-      width: min(100% - 2 * var(--gutter), 1330px);
+      width: min(100% - 2 * var(--gutter), 1052px);
       margin-inline: auto;
     }
 
@@ -659,7 +660,7 @@
     */
     .scene {
       position: relative;
-      height: clamp(300px, 60svh, 620px);
+      height: clamp(240px, 25vw, 310px);
       animation: fade-in 1.8s ease-out;
     }
 
@@ -678,7 +679,7 @@
     /* The foot of the podium sinks into the page */
     .scene::after {
       content: '';
-      background: linear-gradient(transparent 66%, var(--ink));
+      background: linear-gradient(transparent 74%, var(--ink));
     }
 
     .stage {
@@ -688,7 +689,7 @@
 
     /* Sized in cqw, with the side bearing trimmed, so the title fills the column edge to edge */
     .stage h1 {
-      margin: -0.36em 0 0 -0.047em;
+      margin: -0.3em 0 0 -0.047em;
       font-size: 11.24cqw;
       font-weight: 900;
       font-stretch: 112%;
@@ -701,8 +702,8 @@
     .byline {
       display: flex;
       align-items: center;
-      gap: clamp(16px, 2.4vw, 32px);
-      margin-top: clamp(18px, 2.2vw, 30px);
+      gap: clamp(16px, 2.4vw, 28px);
+      margin-top: clamp(14px, 1.8vw, 22px);
     }
 
     .byline strong {
@@ -725,8 +726,12 @@
     .byline span {
       order: 2;
       font-family: var(--blackletter);
-      font-size: 3.8cqw;
+      font-size: min(3.5vw, 50.5px);
       line-height: 1;
+    }
+
+    .year-2026 .preamble {
+      margin-block: 28px 0;
     }
 
     /* Text set around the two seals */
@@ -753,22 +758,22 @@
     .decree {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(28px, 5vw, 72px);
-      margin-top: clamp(80px, 9vw, 130px);
-      padding: clamp(8px, 2.4vw, 36px);
-      border: 40px solid transparent;
-      border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120' fill='none' stroke='%23B6975A'%3E%3Cpath d='M26.6 .6H93.4A26 26 0 0 0 119.4 26.6V93.4A26 26 0 0 0 93.4 119.4H26.6A26 26 0 0 0 .6 93.4V26.6A26 26 0 0 0 26.6 .6Z' stroke-width='1.2' stroke-opacity='.75'/%3E%3Cpath d='M32.8 7.6H87.2A33 33 0 0 0 112.4 32.8V87.2A33 33 0 0 0 87.2 112.4H32.8A33 33 0 0 0 7.6 87.2V32.8A33 33 0 0 0 32.8 7.6Z' stroke-width='.7' stroke-opacity='.5'/%3E%3Cg fill='%23B6975A' fill-opacity='.75' stroke='none'%3E%3Cpath d='M8 3l5 5-5 5-5-5zM112 3l5 5-5 5-5-5zM8 107l5 5-5 5-5-5zM112 107l5 5-5 5-5-5z'/%3E%3C/g%3E%3C/svg%3E") 40 / 40px stretch;
+      grid-template: auto 1fr auto / clamp(160px, 21vw, 236px) minmax(0, 1fr);
+      column-gap: clamp(24px, 3.6vw, 44px);
+      margin-top: clamp(44px, 5vw, 60px);
+      padding: 6px clamp(4px, 1vw, 14px);
+      border: 28px solid transparent;
+      border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120' fill='none' stroke='%23B6975A'%3E%3Cpath d='M26.6 .6H93.4A26 26 0 0 0 119.4 26.6V93.4A26 26 0 0 0 93.4 119.4H26.6A26 26 0 0 0 .6 93.4V26.6A26 26 0 0 0 26.6 .6Z' stroke-width='1.2' stroke-opacity='.75'/%3E%3Cpath d='M32.8 7.6H87.2A33 33 0 0 0 112.4 32.8V87.2A33 33 0 0 0 87.2 112.4H32.8A33 33 0 0 0 7.6 87.2V32.8A33 33 0 0 0 32.8 7.6Z' stroke-width='.7' stroke-opacity='.5'/%3E%3Cg fill='%23B6975A' fill-opacity='.75' stroke='none'%3E%3Cpath d='M8 3l5 5-5 5-5-5zM112 3l5 5-5 5-5-5zM8 107l5 5-5 5-5-5zM112 107l5 5-5 5-5-5z'/%3E%3C/g%3E%3C/svg%3E") 40 / 28px stretch;
     }
 
     .decree h2 {
       position: absolute;
-      top: -36px;
+      top: -25px;
       left: 50%;
       transform: translate(-50%, -50%);
-      padding: 0 clamp(14px, 2.4vw, 30px);
+      padding: 0 clamp(14px, 2vw, 24px);
       background: var(--ink);
-      font-size: clamp(1.05rem, 2vw, 1.6rem);
+      font-size: clamp(1.05rem, 1.7vw, 1.35rem);
       font-weight: 900;
       font-stretch: 112%;
       line-height: 1;
@@ -780,28 +785,28 @@
 
     .decree img {
       display: block;
-      align-self: center;
+      grid-row: 1 / -1;
       width: 100%;
       height: auto;
       background: #15120E;
-      box-shadow: 0 0 0 1px rgba(182, 151, 90, 0.55), 0 30px 70px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 0 1px rgba(182, 151, 90, 0.55), 0 20px 50px rgba(0, 0, 0, 0.7);
     }
 
     .decree .rank {
-      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-size: clamp(1.7rem, 2.8vw, 2.4rem);
       color: var(--brass);
     }
 
     .decree h3 {
-      margin: 0.22em 0 0.3em -0.03em;
+      margin: 0.18em 0 0.24em -0.03em;
       font-family: var(--blackletter);
-      font-size: clamp(3rem, 7.6vw, 7rem);
+      font-size: clamp(3rem, 6.5vw, 4.9rem);
       font-weight: 400;
       line-height: 0.9;
     }
 
     .decree .artist {
-      font-size: clamp(1.5rem, 2.9vw, 2.5rem);
+      font-size: clamp(1.15rem, 2.4vw, 1.8rem);
       font-weight: 900;
       font-stretch: 125%;
       line-height: 1;
@@ -809,27 +814,23 @@
     }
 
     .decree .album-takeaway {
-      margin-top: 18px;
+      margin: 14px 0;
+      line-height: 1.6;
     }
 
-    .decree-text {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-content: space-between;
+    .decree-foot {
+      grid-row: 3;
+      grid-column: 2;
+      display: flex;
+      justify-content: space-between;
       align-items: end;
     }
 
-    .decree-text > * {
-      grid-column: 1 / -1;
-    }
-
-    .decree-text .decree-link {
-      grid-column: 1;
-      justify-self: start;
+    .decree-link {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 15px 22px;
+      padding: 11px 18px;
       background: var(--blood);
       color: var(--bone);
       font-weight: 700;
@@ -843,7 +844,7 @@
     .decree-link::after {
       content: '';
       position: absolute;
-      inset: -40px;
+      inset: -28px;
     }
 
     .decree:hover .decree-link {
@@ -851,10 +852,10 @@
       color: var(--ink);
     }
 
-    .decree-text .notary {
-      grid-column: 2;
-      width: clamp(112px, 11.6vw, 168px);
-      margin-top: clamp(14px, 2.2vw, 32px);
+    /* Pressed over the bottom edge of the certificate, so it adds no height */
+    .notary {
+      width: clamp(92px, 9vw, 120px);
+      margin: -64px 0 -44px;
       transform: rotate(-11deg);
     }
 
@@ -874,20 +875,12 @@
 
     /* Top 10 Songs */
     .roll {
-      margin-top: clamp(96px, 12vw, 170px);
-    }
-
-    .roll-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px 48px;
-      margin-bottom: clamp(24px, 3vw, 40px);
+      margin-top: clamp(40px, 4.6vw, 56px);
     }
 
     .roll h2 {
-      font-size: clamp(2.7rem, 7.4vw, 6.2rem);
+      margin-bottom: clamp(16px, 1.8vw, 22px);
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
       font-weight: 900;
       font-stretch: 112%;
       line-height: 0.8;
@@ -900,24 +893,24 @@
       list-style: none;
     }
 
+    /* One line per place: rank, artist, song */
     .roll li {
       display: grid;
-      grid-template-columns: clamp(50px, 9vw, 124px) minmax(0, 1fr);
-      padding: 22px 0 10px;
+      grid-template-columns: clamp(48px, 6vw, 68px) clamp(150px, 23%, 240px) minmax(0, 1fr);
+      align-items: center;
       border-bottom: 1px solid var(--hairline);
+      text-wrap: balance;
     }
 
     .roll .rank {
-      grid-row: span 2;
-      font-size: clamp(2.1rem, 5vw, 4.2rem);
+      font-size: clamp(1.7rem, 2.6vw, 2rem);
       color: var(--brass);
     }
 
     .roll .artist {
-      padding: 0 20px;
       font-size: 0.9rem;
       font-weight: 600;
-      font-stretch: 118%;
+      font-stretch: 112%;
       line-height: 1.3;
       color: var(--ash);
     }
@@ -931,11 +924,12 @@
 
     .songs a {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      padding: 8px 20px 14px;
+      gap: 14px;
+      padding: var(--row-padding, 13px) 16px;
       color: var(--bone);
-      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      font-size: clamp(1.15rem, 1.9vw, 1.45rem);
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.03em;
@@ -949,15 +943,16 @@
       border-left: 1px solid var(--hairline);
     }
 
-    /* Centered on the first line, so a title that wraps still reads level with its pair */
-    .songs .mark {
-      margin-top: calc((1.1em - 22px) / 2);
-    }
-
     .songs a:hover,
     .songs a:focus-visible {
       background-size: 100% 100%;
       color: var(--ink);
+    }
+
+    /* Drawn inside the row, clear of the lines around it */
+    .songs a:focus-visible {
+      outline-color: var(--ink);
+      outline-offset: -5px;
     }
 
     .songs small {
@@ -970,20 +965,21 @@
 
     /* The top line hangs out past the column so its text still lines up with the rest */
     .roll li:first-child {
-      --overhang: min(var(--gutter), 28px);
+      --overhang: min(var(--gutter), 24px);
+      --row-padding: 17px;
       margin-inline: calc(-1 * var(--overhang));
-      padding: clamp(20px, 2.4vw, 32px) var(--overhang) clamp(8px, 1.2vw, 16px);
+      padding-inline: var(--overhang);
       background: var(--blood);
       border-bottom: 0;
     }
 
     .roll li:first-child .rank {
-      font-size: clamp(2.8rem, 8.2vw, 7rem);
+      font-size: clamp(2.2rem, 4vw, 3rem);
       color: var(--bone);
     }
 
     .roll li:first-child .artist {
-      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      font-size: clamp(1rem, 1.7vw, 1.25rem);
       font-weight: 900;
       font-stretch: 125%;
       letter-spacing: -0.03em;
@@ -991,48 +987,28 @@
     }
 
     .roll li:first-child a {
-      font-size: clamp(1.8rem, 4.6vw, 3.9rem);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
       letter-spacing: -0.04em;
     }
 
     .year-2026 footer {
-      padding: clamp(96px, 12vw, 170px) 24px 72px;
+      padding: 44px 24px 36px;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--ash);
     }
 
     .year-2026 footer strong {
       display: block;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-family: var(--blackletter);
-      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      font-size: 2.2rem;
       font-weight: 400;
       line-height: 1;
       color: var(--bone);
     }
 
     @media (max-width: 760px) {
-      .scene {
-        height: clamp(280px, 46svh, 420px);
-      }
-
-      /* Two lines, each scaled and nudged to the same width */
-      .stage h1 {
-        margin: -0.5em 0 0;
-      }
-
-      .stage h1 span {
-        display: block;
-        margin-left: -0.053em;
-        font-size: 25.98cqw;
-      }
-
-      .stage h1 span + span {
-        margin: 0.12em 0 0 0.017em;
-        font-size: 19.65cqw;
-      }
-
       .byline {
         justify-content: space-between;
       }
@@ -1042,58 +1018,103 @@
       }
 
       .byline strong {
-        font-size: 11cqw;
+        font-size: 8.4cqw;
       }
 
       .byline span {
         font-size: 6.6cqw;
       }
 
+      /* Cover beside the title, then the link and seal across the full width */
       .decree {
-        grid-template-columns: minmax(0, 1fr);
-        border-width: 28px;
-        border-image-width: 28px;
+        grid-template: none / 28vw minmax(0, 1fr);
+        gap: 14px;
+        padding: 2px;
       }
 
-      .decree h2 {
-        top: -25px;
+      .decree img {
+        grid-row: 1;
+        align-self: center;
       }
 
+      /* The longest line, "Your Empire", fills the space beside the cover */
       .decree h3 {
-        font-size: 15vw;
+        font-size: clamp(1.6rem, 15.6vw - 24px, 3rem);
       }
 
-      .decree-link::after {
-        inset: -28px;
-      }
-
-      /* The seal moves up into the gap beside "Blood Of" */
-      .decree-text .notary {
-        grid-area: 1 / 2;
-        align-self: start;
-        width: clamp(56px, 36vw - 56px, 110px);
-        margin: 0 -8px -80px 0;
-      }
-
-      .decree-text .rank {
-        grid-area: 1 / 1;
-        align-self: start;
-      }
-
-      .decree-text .decree-link {
+      .decree .album-takeaway,
+      .decree-foot {
+        grid-row: auto;
         grid-column: 1 / -1;
-        margin-top: 26px;
+      }
+
+      .decree .album-takeaway {
+        margin: 0;
+      }
+
+      .decree-foot {
+        gap: 10px;
+      }
+
+      .decree-link {
+        padding-inline: 15px;
+        font-size: 0.95rem;
+      }
+
+      .notary {
+        flex: 0 1 88px;
+        min-width: 0;
+        margin: -10px 0 -36px;
+      }
+
+      /* The artist moves above the song, and paired songs stack */
+      .roll li {
+        grid-template-columns: 36px minmax(0, 1fr);
+        align-items: start;
+        padding-top: 10px;
+      }
+
+      .roll .rank {
+        grid-row: span 2;
+        margin-top: 2px;
+      }
+
+      .roll .artist {
+        padding: 0 12px;
+        font-size: 0.8rem;
       }
 
       .songs {
         grid-auto-flow: row;
       }
 
+      .songs a {
+        position: relative;
+        gap: 10px;
+        padding: 4px 12px 11px;
+        font-size: clamp(1.05rem, 4.85vw, 1.3rem);
+      }
+
+      /* The tap area also covers the artist's name above */
+      .songs a:first-child::before {
+        content: '';
+        position: absolute;
+        inset: -26px 0 0;
+      }
+
       /* The divider starts at the text, not at the edge of the tap area */
       .songs a + a {
+        padding-top: 11px;
         border-style: solid;
         border-width: 1px 0 0;
-        border-image: linear-gradient(90deg, transparent 20px, var(--hairline) 20px) 1;
+        border-image: linear-gradient(90deg, transparent 12px, var(--hairline) 12px) 1;
+      }
+    }
+
+    /* No room left beside the link */
+    @media (max-width: 340px) {
+      .notary {
+        display: none;
       }
     }
 
@@ -1133,7 +1154,7 @@
   <div class="year year-2026" id="year-2026" role="tabpanel" aria-labelledby="tab-2026">
     <header>
       <div class="scene" aria-hidden="true">
-        <svg viewBox="-1400 0 4000 640" preserveAspectRatio="xMidYMid slice">
+        <svg viewBox="-3400 56 8000 584" preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="nave-light" cy=".52" r=".62">
               <stop offset="0" stop-color="#FFE9DC"/>
@@ -1216,9 +1237,8 @@
             <circle cx="516.8" cy="462" r="2.2"/>
             <circle cx="683.2" cy="462" r="2.2"/>
           </g>
-
         </svg>
-        <svg class="neon" viewBox="-1400 0 4000 640" preserveAspectRatio="xMidYMid slice">
+        <svg class="neon" viewBox="-3400 56 8000 584" preserveAspectRatio="xMidYMid slice">
           <g transform="translate(600 462) scale(.94)" fill="none">
             <use href="#cross" stroke="#E0342A" stroke-width="10" filter="url(#glow-tight)"/>
             <use href="#cross" stroke="#FF6A56" stroke-width="4.5"/>
@@ -1228,7 +1248,7 @@
       </div>
 
       <div class="stage">
-        <h1><span>Music</span> <span>Awards</span></h1>
+        <h1>Music Awards</h1>
         <p class="byline"><strong>2026</strong> <span>By order of Adam Stanco</span></p>
       </div>
       <!-- Adam: an intro for the year can go here, e.g. <p class="preamble">...</p> -->
@@ -1237,11 +1257,13 @@
     <section class="decree" aria-labelledby="album-2026">
       <h2 id="album-2026">Album of the Year</h2>
       <img src="https://i.scdn.co/image/ab67616d0000b273c02429c15cdba5c68d912efa" width="640" height="640" alt="Blood Of Your Empire cover: a white two-bar cross over Delacroix's painting of the Battle of Poitiers">
-      <div class="decree-text">
+      <div>
         <p class="rank">01</p>
         <h3>Blood Of Your&nbsp;Empire</h3>
         <p class="artist">PRESIDENT</p>
-        <!-- Adam: a note on the album can go here, e.g. <p class="album-takeaway">...</p> -->
+      </div>
+      <!-- Adam: a note on the album can go here, e.g. <p class="album-takeaway">...</p> -->
+      <div class="decree-foot">
         <a href="https://open.spotify.com/album/4RZYD8Q0pCPCs2cuW4CK4k" target="_blank" rel="noopener" class="decree-link">
           Listen on Spotify
           <svg class="mark" aria-hidden="true"><use href="#spotify"/></svg>
@@ -1267,9 +1289,7 @@
     </section>
 
     <section class="roll" aria-labelledby="songs-2026">
-      <div class="roll-head">
-        <h2 id="songs-2026">Top 10 Songs</h2>
-      </div>
+      <h2 id="songs-2026">Top 10 Songs</h2>
       <ol role="list">
 
         <li>
